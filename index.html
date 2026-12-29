@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airely — Веб-дизайнер и разработчик</title>
+  <meta name="theme-color" content="#0c0c0c">
+  <meta name="description" content="Airely — веб-дизайнер и разработчик. Шесть интерактивных сайтов с 3D, анимацией и проектированием интерфейсов. Связаться в Telegram.">
+  <link rel="icon" href="studio/sign.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Onest900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Onest500.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');setTimeout(()=>{if(!window.airelyReady)document.documentElement.classList.remove('js')},3200)</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background-color: #0C0C0C; font-family:'Kanit','Onest',sans-serif; overflow-x: clip; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Gradient text utility */
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* FadeIn animation */
+    .js .fade-in {
+      opacity: 0;
+      transform: translateY(var(--fade-y, 30px)) translateX(var(--fade-x, 0px));
+      transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .js .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0) translateX(0);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+    }
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 24px 0;
+    }
+    .navbar a {
+      color: #D7E2EA;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .navbar a:hover { opacity: 0.7; }
+
+    /* Hero heading */
+    .hero-title-wrap { margin-top: 24px; overflow: hidden; }
+    .hero-title {
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      width: 100%;
+      font-size: 14vw;
+    }
+
+    /* Hero bottom */
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 28px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .hero-tagline {
+      color: #D7E2EA;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+      max-width: 160px;
+      font-size: clamp(0.75rem, 1.4vw, 1.5rem);
+    }
+
+    /* Contact Button */
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      padding: 12px 32px;
+      color: white;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+      box-shadow: 0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset;
+      outline: 2px solid #E3E3E3;
+      outline-offset: -3px;
+      transition: opacity 0.2s;
+    }
+    .contact-btn:hover { opacity: 0.9; }
+    .contact-btn:active { opacity: 0.75; }
+
+    /* Hero portrait with magnet */
+    .hero-portrait-wrap {
+      position: absolute;
+      left: 50%;
+      z-index: 1;
+      width: 280px;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .hero-portrait-inner {
+      transition: transform 0.6s ease-in-out;
+      will-change: transform;
+    }
+    .hero-portrait-inner img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    
+  </style>
+  <link rel="stylesheet" href="airely.css">
+  <script defer src="airely.js"></script>
+</head>
+<body>
+  <a class="skip" href="#projects">К работам</a>
+  <main>
+    <section class="hero" id="top" aria-labelledby="titre">
+      <div class="hero-inner">
+        <div class="fade-in" style="--fade-y:-20px" data-delay="0">
+          <nav class="navbar" lang="ru" aria-label="Навигация">
+            <a href="#about">Обо мне</a><a href="#price">Цены</a>
+            <a href="#projects">Работы</a><a href="#contact">Контакты</a>
+          </nav>
+        </div>
+        <div class="hero-title-wrap fade-in" style="--fade-y:40px" data-delay="150">
+          <h1 class="hero-title hero-heading" id="titre" lang="ru"><span>Привет</span> <span>Я Airely</span></h1>
+        </div>
+        <div style="flex:1"></div>
+        <div class="hero-bottom">
+          <div class="fade-in" style="--fade-y:20px" data-delay="350">
+            <p class="hero-tagline">Веб-дизайнер <br>и разработчик <br>интерактивных сайтов</p>
+          </div>
+          <div class="fade-in" style="--fade-y:20px" data-delay="500"><a href="https://t.me/airmeowww" class="contact-btn" target="_blank" rel="noopener noreferrer" aria-label="Написать Airely в Telegram">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.87 3.65c-.34-.26-.81-.2-1.11-.1-1.63.57-15.91 6.29-18.92 7.59-1.61.66-1.26 1.4-.2 1.7l4.8 1.49c.74.24 1.41.2 2.08-.23 2.9-1.9 6.29-4.12 8.86-5.73.43-.28.92-.32.56.13l-6.57 6c-.67.64-.53 1.18.11 1.64l6.09 4.12c1.23.78 2 .3 2.29-.99.85-4.05 1.8-9.78 2.37-14.56.04-.44 0-.83-.36-1.06Z"/></svg>
+  <span>Написать в Telegram</span></a></div>
+        </div>
+      </div>
+      <div class="hero-portrait-wrap" id="magnetWrap">
+        <div class="hero-portrait-inner fade-in" id="magnetInner" style="--fade-y:30px" data-delay="450">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="studio/open.webp"><img id="still" width="1360" height="1088" src="studio/closed.webp" fetchpriority="high" alt="Ноутбук Airely со знаком Figma на экране"></picture>
+          <noscript><img src="studio/open.webp" width="1360" height="1088" alt="Открытый ноутбук со знаком Figma"><style>picture{display:none}</style></noscript>
+          <canvas width="1" height="1" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="marquee-section" id="marqueeSection" aria-label="Кадры из шести работ">
+      <div class="marquee-rows"><div class="rail"><div class="marquee-row" id="marqueeRow1"><a class="marquee-tile" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ENTRACTE — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/entracte-a.webp" alt=""></a><a class="marquee-tile" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ASCEND — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/ascend-a.webp" alt=""></a><a class="marquee-tile" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ТАКТ — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/takt-a.webp" alt=""></a><a class="marquee-tile" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="БЛИК — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/blik-a.webp" alt=""></a><a class="marquee-tile" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="КРОМКА — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/kromka-a.webp" alt=""></a><a class="marquee-tile" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="СГУЩЁНКА — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/moloko-a.webp" alt=""></a></div></div>
+<div class="rail"><div class="marquee-row" id="marqueeRow2"><a class="marquee-tile" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="КРОМКА — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/kromka-b.webp" alt=""></a><a class="marquee-tile" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="СГУЩЁНКА — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/moloko-b.webp" alt=""></a><a class="marquee-tile" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="БЛИК — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/blik-b.webp" alt=""></a><a class="marquee-tile" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ENTRACTE — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/entracte-b.webp" alt=""></a><a class="marquee-tile" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ТАКТ — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/takt-b.webp" alt=""></a><a class="marquee-tile" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ASCEND — открыть сайт"><img loading="lazy" decoding="async" width="720" height="450" src="case/ascend-b.webp" alt=""></a></div></div></div>
+    </section>
+    <section class="about-section" id="about">
+      <div aria-hidden="true" class="about-decor top-left fade-in" style="--fade-x:-80px;--fade-y:0px;--turn:1" data-delay="100"><img loading="lazy" src="studio/icon-moon.webp" width="480" height="480" alt=""></div>
+      <div aria-hidden="true" class="about-decor bottom-left fade-in" style="--fade-x:-80px;--fade-y:0px;--turn:-1" data-delay="250"><img loading="lazy" src="studio/icon-smile.webp" width="480" height="480" alt=""></div>
+      <div aria-hidden="true" class="about-decor top-right fade-in" style="--fade-x:80px;--fade-y:0px;--turn:1" data-delay="150"><img loading="lazy" src="studio/icon-stack.webp" width="480" height="480" alt=""></div>
+      <div aria-hidden="true" class="about-decor bottom-right fade-in" style="--fade-x:80px;--fade-y:0px;--turn:-1" data-delay="300"><img loading="lazy" src="studio/icon-cursor.webp" width="480" height="480" alt=""></div>
+      <div class="about-content">
+        <div class="about-inner">
+          <h2 class="about-heading hero-heading fade-in" lang="ru">Обо мне</h2>
+          <p class="about-text" id="animatedText">Придумываю и&nbsp;собираю сайты, где продукт можно рассмотреть в&nbsp;движении. В&nbsp;одном проекте вы заглянете внутрь часов, в&nbsp;другом пройдёте от&nbsp;моря до&nbsp;номера отеля. Сам веду проект от&nbsp;первого эскиза до&nbsp;запуска.</p>
+        </div>
+        <div class="fade-in" data-delay="300"><a href="https://t.me/airmeowww" class="contact-btn" target="_blank" rel="noopener noreferrer" aria-label="Написать Airely в Telegram">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.87 3.65c-.34-.26-.81-.2-1.11-.1-1.63.57-15.91 6.29-18.92 7.59-1.61.66-1.26 1.4-.2 1.7l4.8 1.49c.74.24 1.41.2 2.08-.23 2.9-1.9 6.29-4.12 8.86-5.73.43-.28.92-.32.56.13l-6.57 6c-.67.64-.53 1.18.11 1.64l6.09 4.12c1.23.78 2 .3 2.29-.99.85-4.05 1.8-9.78 2.37-14.56.04-.44 0-.83-.36-1.06Z"/></svg>
+  <span>Написать в Telegram</span></a></div>
+      </div>
+    </section>
+    <section class="services-section">
+      <h2 class="services-heading fade-in" id="services" lang="ru">Услуги</h2>
+      <div class="services-list" id="servicesList">
+        <div class="service-item-wrap fade-in" data-delay="0">
+          <div class="service-divider"></div>
+          <div class="service-item"><span class="service-number" aria-hidden="true">01</span><div class="service-info"><h3 class="service-name">Дизайн сайта</h3><p class="service-desc">Разберусь, что ищут клиенты. Соберу структуру и покажу первый экран до отрисовки всех страниц.</p></div></div>
+        </div>
+        <div class="service-item-wrap fade-in" data-delay="65">
+          <div class="service-divider"></div>
+          <div class="service-item"><span class="service-number" aria-hidden="true">02</span><div class="service-info"><h3 class="service-name">Разработка</h3><p class="service-desc">Сверстаю сайт для компьютера и телефона. Настрою нужный сценарий — от заявки в Telegram до конфигуратора с расчётом.</p></div></div>
+        </div>
+        <div class="service-item-wrap fade-in" data-delay="130">
+          <div class="service-divider"></div>
+          <div class="service-item"><span class="service-number" aria-hidden="true">03</span><div class="service-info"><h3 class="service-name">3D и анимация</h3><p class="service-desc">Смоделирую продукт, поставлю свет и движение камеры. Для слабых устройств подготовлю облегчённую версию.</p></div></div>
+        </div>
+        <div class="service-item-wrap fade-in" data-delay="195">
+          <div class="service-divider"></div>
+          <div class="service-item"><span class="service-number" aria-hidden="true">04</span><div class="service-info"><h3 class="service-name">Редизайн</h3><p class="service-desc">Пройду путь клиента на вашем сайте и покажу, где он теряет время. Обновлю нужные экраны и проверю их в работе.</p></div></div>
+        </div>
+      </div>
+      <div class="estimate" id="price"><h3 lang="ru">Цены и этапы</h3><div>
+        <p>Смета после брифа</p>
+        <details><summary>Как начнём?<span aria-hidden="true"></span></summary><p>Напишите в Telegram, что продаёте, для кого нужен сайт и что должен сделать посетитель. Пришлите ссылку на текущий сайт, если он есть.</p></details>
+<details><summary>Сколько это стоит?<span aria-hidden="true"></span></summary><p>После короткого брифа оценю объём работ. В смете отдельно укажу дизайн, разработку, анимацию и интеграции. Согласуем стоимость и сроки до старта.</p></details>
+<details><summary>Когда увижу результат?<span aria-hidden="true"></span></summary><p>Сначала покажу концепцию и прототип ключевой сцены. После согласования соберу страницы и пришлю рабочую ссылку. Перед запуском вместе проверим тексты, формы и мобильную версию.</p></details>
+      </div></div>
+    </section>
+    <section class="projects-section" id="projects">
+      <div class="projects-heading-wrap">
+        <h2 class="projects-heading hero-heading fade-in" lang="ru">Работы</h2>
+        <p>Шесть концептов. Нажмите на любой кадр, чтобы открыть сайт.</p>
+      </div>
+      <div id="projectCards">
+      <div class="project-card-container" style="--index:0;--ar:16/9">
+        <article class="project-card" aria-labelledby="name-takt" data-project-index="0">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">01</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-takt">ТАКТ</h3><p class="project-card-name">Кофейня · Концепт</p></div></div>
+            <p class="project-card-copy">Соберите напиток по вкусу. Демозаказ показывает итоговую цену.</p>
+            <a class="live-project-btn" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт ТАКТ" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ТАКТ · Молоко падает в эспрессо — открыть сайт"><img src="case/takt-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Молоко падает в эспрессо"></a><a class="still" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ТАКТ · Выбор размера и добавок — открыть сайт"><img src="case/takt-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Выбор размера и добавок"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://takt-coffee-lab.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ТАКТ · От эспрессо до латте — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/takt-still.webp" data-file="case/takt.mp4" aria-label="От эспрессо до латте"></video><noscript><img src="case/takt-still.webp" alt="От эспрессо до латте"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео ТАКТ" data-title="ТАКТ" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="project-card-container" style="--index:1;--ar:16/9">
+        <article class="project-card" aria-labelledby="name-entracte" data-project-index="1">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">02</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-entracte">ENTRACTE</h3><p class="project-card-name">Часовая коллекция · Концепт</p></div></div>
+            <p class="project-card-copy">Поверните часы и загляните под стекло. Направление задаёт прокрутка.</p>
+            <a class="live-project-btn" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт ENTRACTE" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ENTRACTE · Стальной корпус часов Minuit — открыть сайт"><img src="case/entracte-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Стальной корпус часов Minuit"></a><a class="still" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ENTRACTE · Баланс и зубчатые колёса — открыть сайт"><img src="case/entracte-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Баланс и зубчатые колёса"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://entracte-minuit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ENTRACTE · От заводной головки к механизму — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/entracte-still.webp" data-file="case/entracte.mp4" aria-label="От заводной головки к механизму"></video><noscript><img src="case/entracte-still.webp" alt="От заводной головки к механизму"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео ENTRACTE" data-title="ENTRACTE" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="project-card-container" style="--index:2;--ar:16/9">
+        <article class="project-card" aria-labelledby="name-kromka" data-project-index="2">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">03</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-kromka">КРОМКА</h3><p class="project-card-name">Бутик-отель · Концепт</p></div></div>
+            <p class="project-card-copy">Пройдите от берега до террасы и выберите даты. Бронирование работает в деморежиме.</p>
+            <a class="live-project-btn" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт КРОМКА" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="КРОМКА · Отель у скалистого берега — открыть сайт"><img src="case/kromka-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Отель у скалистого берега"></a><a class="still" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="КРОМКА · Панорамное окно номера — открыть сайт"><img src="case/kromka-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Панорамное окно номера"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://kromka-cliff-hotel.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="КРОМКА · Путь через арку на террасу — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/kromka-still.webp" data-file="case/kromka.mp4" aria-label="Путь через арку на террасу"></video><noscript><img src="case/kromka-still.webp" alt="Путь через арку на террасу"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео КРОМКА" data-title="КРОМКА" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="project-card-container" style="--index:3;--ar:48/31">
+        <article class="project-card" aria-labelledby="name-blik" data-project-index="3">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">04</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-blik">БЛИК</h3><p class="project-card-name">Студия волос · Концепт</p></div></div>
+            <p class="project-card-copy">Посмотрите коллекцию ухода, выберите услугу и время для демозаписи.</p>
+            <a class="live-project-btn" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт БЛИК" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="БЛИК · Световые пряди вокруг флакона — открыть сайт"><img src="case/blik-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Световые пряди вокруг флакона"></a><a class="still" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="БЛИК · Глава «Касание цвета» — открыть сайт"><img src="case/blik-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Глава «Касание цвета»"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://blik-hair-studio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="БЛИК · Преломление света в движении — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/blik-still.webp" data-file="case/blik.mp4" aria-label="Преломление света в движении"></video><noscript><img src="case/blik-still.webp" alt="Преломление света в движении"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео БЛИК" data-title="БЛИК" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="project-card-container" style="--index:4;--ar:8/5">
+        <article class="project-card" aria-labelledby="name-ascend" data-project-index="4">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">05</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-ascend">ASCEND</h3><p class="project-card-name">Сервис аналитики · Концепт</p></div></div>
+            <p class="project-card-copy">Проследите путь от первого контакта до сделки на примере воронки продаж.</p>
+            <a class="live-project-btn" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт ASCEND" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ASCEND · Земля в первом экране — открыть сайт"><img src="case/ascend-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Земля в первом экране"></a><a class="still" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ASCEND · Панель с этапами воронки — открыть сайт"><img src="case/ascend-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Панель с этапами воронки"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://ascend-night-orbit.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="ASCEND · От орбиты к аналитике — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/ascend-still.webp" data-file="case/ascend.mp4" aria-label="От орбиты к аналитике"></video><noscript><img src="case/ascend-still.webp" alt="От орбиты к аналитике"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео ASCEND" data-title="ASCEND" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="project-card-container" style="--index:5;--ar:8/5">
+        <article class="project-card" aria-labelledby="name-moloko" data-project-index="5">
+          <div class="project-card-header">
+            <div class="project-card-meta"><span class="project-card-number" aria-hidden="true">06</span>
+            <div class="project-card-info"><h3 class="project-card-category" id="name-moloko">СГУЩЁНКА</h3><p class="project-card-name">Промосайт продукта · Концепт</p></div></div>
+            <p class="project-card-copy">Рассмотрите банку со всех сторон, изучите состав и откройте рецепт сырников.</p>
+            <a class="live-project-btn" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт СГУЩЁНКА" lang="ru">Открыть сайт</a>
+          </div>
+          <div class="project-card-images">
+            <div class="project-card-col1"><a class="still" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="СГУЩЁНКА · Банка на фоне заливного луга — открыть сайт"><img src="case/moloko-a.webp" width="960" height="540" loading="lazy" decoding="async" alt="Банка на фоне заливного луга"></a><a class="still" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="СГУЩЁНКА · Крупный план сгущённого молока — открыть сайт"><img src="case/moloko-b.webp" width="960" height="540" loading="lazy" decoding="async" alt="Крупный план сгущённого молока"></a></div>
+            <div class="project-card-col2">
+              <a class="clip" href="https://moloko-sgushchenka.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="СГУЩЁНКА · Поворот банки и смена ракурса — открыть сайт">
+                <video muted loop playsinline preload="none" disablepictureinpicture data-poster="case/moloko-still.webp" data-file="case/moloko.mp4" aria-label="Поворот банки и смена ракурса"></video><noscript><img src="case/moloko-still.webp" alt="Поворот банки и смена ракурса"></noscript>
+              </a>
+              <button type="button" class="transport" aria-label="Воспроизвести видео СГУЩЁНКА" data-title="СГУЩЁНКА" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 4v16l14-8z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+    <footer id="contact">
+      <h2 class="hero-heading fade-in" lang="ru">На связи</h2>
+      <p>Что вы хотите показать клиенту?</p>
+      <p>Пришлите пару слов о проекте или ссылку на текущий сайт.</p>
+      <a href="https://t.me/airmeowww" class="contact-btn" target="_blank" rel="noopener noreferrer" aria-label="Написать Airely в Telegram">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.87 3.65c-.34-.26-.81-.2-1.11-.1-1.63.57-15.91 6.29-18.92 7.59-1.61.66-1.26 1.4-.2 1.7l4.8 1.49c.74.24 1.41.2 2.08-.23 2.9-1.9 6.29-4.12 8.86-5.73.43-.28.92-.32.56.13l-6.57 6c-.67.64-.53 1.18.11 1.64l6.09 4.12c1.23.78 2 .3 2.29-.99.85-4.05 1.8-9.78 2.37-14.56.04-.44 0-.83-.36-1.06Z"/></svg>
+  <span>Написать в Telegram</span></a>
+      <div class="colophon"><a href="#top" lang="ru">Airely</a><a href="https://t.me/airmeowww" target="_blank" rel="noopener noreferrer">@airmeowww</a><a href="#top">Наверх</a></div>
+    </footer>
+  </main>
+</body>
+</html>
